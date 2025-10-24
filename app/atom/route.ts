@@ -6,14 +6,14 @@ export async function GET() {
   return new Response(
     `<?xml version="1.0" encoding="utf-8"?>
   <feed xmlns="http://www.w3.org/2005/Atom">
-    <title>Guillermo Rauch</title>
+    <title>Marcel Mayer</title>
     <subtitle>Essays</subtitle>
-    <link href="https://rauchg.com/atom" rel="self"/>
-    <link href="https://rauchg.com/"/>
+    <link href="https://🐢💨.ws/atom" rel="self"/>
+    <link href="https://🐢💨.ws/"/>
     <updated>${posts[0].date}</updated>
-    <id>https://rauchg.com/</id>
+    <id>https://🐢💨.ws/</id>
     <author>
-      <name>Guillermo Rauch</name>
+      <name>Marcel Mayer</name>
       <email>rauchg@gmail.com</email>
     </author>
     ${posts.slice(0, max).reduce((acc, post) => {
@@ -23,7 +23,7 @@ export async function GET() {
         <entry>
           <id>${post.id}</id>
           <title>${post.title}</title>
-          <link href="https://rauchg.com/${dateMatch[0]}/${post.id}"/>
+          <link href="https://🐢💨.ws/${dateMatch[0]}/${post.id}"/>
           <updated>${post.date}</updated>
         </entry>`;
     }, "")}
@@ -32,6 +32,6 @@ export async function GET() {
       headers: {
         "Content-Type": "application/atom+xml; charset=utf-8",
       },
-    }
+    },
   );
 }

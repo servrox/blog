@@ -1,14 +1,14 @@
 export const revalidate = 300;
 
-import { ImageResponse } from "next/og";
 import { getPosts } from "@/app/get-posts";
-import { readFileSync } from "fs";
-import { join } from "path";
 import commaNumber from "comma-number";
+import { readFileSync } from "fs";
+import { ImageResponse } from "next/og";
+import { join } from "path";
 
 // Image
-const rauchgPhoto = toArrayBuffer(
-  readFileSync(join(process.cwd(), "public/images/rauchg.png"))
+const servroxPhoto = toArrayBuffer(
+  readFileSync(join(process.cwd(), "public/images/servrox.jpg")),
 );
 
 // Fonts
@@ -33,15 +33,15 @@ export async function GET() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 tw="h-74"
-                alt="Guillermo Rauch"
+                alt="Marcel Mayer"
                 // @ts-ignore
-                src={rauchgPhoto}
+                src={servroxPhoto}
               />
             </div>
 
             <div tw="flex flex-col px-10 grow text-[28px] h-70 justify-center">
               <div tw="text-[64px] mb-7" style={font("Geist Medium")}>
-                Guillermo Rauch
+                Marcel Mayer
               </div>
               <div tw="flex mb-5" style={font("Geist Mono")}>
                 <span tw="text-gray-400 mr-3">&mdash;</span> CEO and Founder of
@@ -87,7 +87,7 @@ export async function GET() {
           weight: 400,
         },
       ],
-    }
+    },
   );
 }
 

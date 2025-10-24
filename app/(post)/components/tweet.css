@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 /* generic resets so that we inherit from the parent */
 .tweet .react-tweet-theme {
   /* margin is handled by our wrappers */

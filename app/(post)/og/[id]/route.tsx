@@ -1,8 +1,8 @@
 export const revalidate = 300;
 
-import { ImageResponse } from "next/og";
 import { getPosts } from "@/app/get-posts";
 import { readFileSync } from "fs";
+import { ImageResponse } from "next/og";
 import { join } from "path";
 
 export async function generateStaticParams() {
@@ -12,21 +12,13 @@ export async function generateStaticParams() {
 // fonts
 const fontsDir = join(process.cwd(), "fonts");
 
-const geistSans = readFileSync(
-  join(fontsDir, "geist-regular.ttf")
-);
+const geistSans = readFileSync(join(fontsDir, "geist-regular.ttf"));
 
-const geistSansMedium = readFileSync(
-  join(fontsDir, "geist-medium.ttf")
-);
+const geistSansMedium = readFileSync(join(fontsDir, "geist-medium.ttf"));
 
-const geistSansBold = readFileSync(
-  join(fontsDir, "geist-bold.ttf")
-);
+const geistSansBold = readFileSync(join(fontsDir, "geist-bold.ttf"));
 
-const geistMono = readFileSync(
-  join(fontsDir, "geist-mono-regular.ttf")
-);
+const geistMono = readFileSync(join(fontsDir, "geist-mono-regular.ttf"));
 
 export async function GET(_req: Request, props) {
   const params = await props.params;
@@ -41,16 +33,11 @@ export async function GET(_req: Request, props) {
 
   return new ImageResponse(
     (
-      <div
-        tw="flex p-10 h-full w-full bg-white flex-col"
-        style={font("Geist")}
-      >
+      <div tw="flex p-10 h-full w-full bg-white flex-col" style={font("Geist")}>
         <header tw="flex text-[36px] w-full">
-          <div style={font("Geist Medium")}>
-            Guillermo Rauch
-          </div>
+          <div style={font("Geist Medium")}>Marcel Mayer</div>
           <div tw="grow" />
-          <div tw="text-[28px]">rauchg.com</div>
+          <div tw="text-[28px]">🐢💨.ws</div>
         </header>
 
         <main tw="flex grow pb-3 flex-col items-center justify-center">
@@ -63,11 +50,9 @@ export async function GET(_req: Request, props) {
             </div>
           </div>
 
-          <div
-            tw="mt-5 flex text-3xl text-gray-500"
-            style={font("Geist Mono")}
-          >
-            {post.date}{post.views >= 10000 ? ` – ${post.viewsFormatted} views` : ''}
+          <div tw="mt-5 flex text-3xl text-gray-500" style={font("Geist Mono")}>
+            {post.date}
+            {post.views >= 10000 ? ` – ${post.viewsFormatted} views` : ""}
           </div>
         </main>
       </div>
@@ -97,7 +82,7 @@ export async function GET(_req: Request, props) {
           weight: 400,
         },
       ],
-    }
+    },
   );
 }
 

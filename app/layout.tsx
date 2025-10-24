@@ -2,39 +2,50 @@ import "./globals.css";
 
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "./analytics";
-import { Header } from "./header";
-import { Footer } from "./footer";
 import { doge } from "./doge";
+import { Footer } from "./footer";
+import { Header } from "./header";
 
 const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-geist-sans"
+  variable: "--font-geist-sans",
 });
 
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
-  fallback: ["ui-monospace", "SFMono-Regular", "Consolas", "Liberation Mono", "Menlo", "monospace"]
+  fallback: [
+    "ui-monospace",
+    "SFMono-Regular",
+    "Consolas",
+    "Liberation Mono",
+    "Menlo",
+    "monospace",
+  ],
 });
 
 export const metadata = {
-  title: "Guillermo Rauch's blog",
+  title: "Marcel Mayer's blog",
   description:
-    "Guillermo Rauch is the CEO and founder of Vercel, a software engineer, and the creator of Next.js, Mongoose, Socket.io and other open source libraries.",
+    "Marcel Mayer is the CEO and founder of Vercel, a software engineer, and the creator of Next.js, Mongoose, Socket.io and other open source libraries.",
   openGraph: {
-    title: "Guillermo Rauchg's blog",
+    title: "Marcel Mayerg's blog",
     description:
-      "Guillermo Rauch is the CEO and founder of Vercel, a software engineer, and the creator of Next.js, Mongoose, Socket.io and other open source libraries.",
-    url: "https://rauchg.com",
-    siteName: "Guillermo Rauchg's blog",
+      "Marcel Mayer is the CEO and founder of Vercel, a software engineer, and the creator of Next.js, Mongoose, Socket.io and other open source libraries.",
+    url: "https://🐢💨.ws",
+    siteName: "Marcel Mayerg's blog",
     images: ["/opengraph-image"],
   },
   twitter: {
     card: "summary_large_image",
-    site: "@rauchg",
-    creator: "@rauchg",
+    site: "@servrox1337",
+    creator: "@servrox1337",
   },
-  metadataBase: new URL("https://rauchg.com"),
+  icons: {
+    shortcut:
+      "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><style>text { animation-name: invert-animation; animation-duration: 5s; animation-timing-function: linear; animation-iteration-count: infinite; animation-direction: alternate; } @media (prefers-color-scheme: dark) { text { animation-name: invert-animation; animation-duration: 5s; animation-timing-function: linear; animation-iteration-count: infinite; animation-direction: alternate-reverse; } } @keyframes invert-animation { 0% { filter: brightness(0); } 100% { filter: brightness(200%); } }</style><text y=%22.9em%22 font-size=%2290%22>💯</text></svg>",
+  },
+  metadataBase: new URL("https://🐢💨.ws"),
 };
 
 export const viewport = {

@@ -1,10 +1,10 @@
 "use client";
 
+import type { Post } from "@/app/get-posts";
 import { useSelectedLayoutSegments } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { ago } from "time-ago";
 import useSWR from "swr";
-import type { Post } from "@/app/get-posts";
+import { ago } from "time-ago";
 
 const fetcher = (url: string) => fetch(url).then(res => res.json());
 
@@ -14,7 +14,7 @@ export function Header({ posts }: { posts: Post[] }) {
   // date/post
   // lang/date/post
   const initialPost = posts.find(
-    post => post.id === segments[segments.length - 1]
+    post => post.id === segments[segments.length - 1],
   );
   const { data: post, mutate } = useSWR(
     `/api/view?id=${initialPost?.id ?? ""}`,
@@ -22,7 +22,7 @@ export function Header({ posts }: { posts: Post[] }) {
     {
       fallbackData: initialPost,
       refreshInterval: 5000,
-    }
+    },
   );
 
   if (initialPost == null) return <></>;
@@ -38,11 +38,11 @@ export function Header({ posts }: { posts: Post[] }) {
           <span className="hidden md:inline">
             <span>
               <a
-                href="https://twitter.com/rauchg"
+                href="https://twitter.com/servrox1337"
                 className="hover:text-neutral-800 dark:hover:text-neutral-400"
                 target="_blank"
               >
-                @rauchg
+                @servrox1337
               </a>
             </span>
 
