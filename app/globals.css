@@ -34,4 +34,21 @@
       @apply bg-white text-black;
     }
   }
+
+  @media print {
+    body {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      color-adjust: exact;
+    }
+
+    .print-hidden {
+      display: none !important;
+    }
+  }
+}
+
+@page {
+  size: A4;
+  margin: 0;
 }

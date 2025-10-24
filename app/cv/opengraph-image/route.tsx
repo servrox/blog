@@ -6,18 +6,14 @@ import { readFileSync } from "fs";
 import { ImageResponse } from "next/og";
 import { join } from "path";
 
-// Image
 const servroxPhoto = toArrayBuffer(
-  readFileSync(join(process.cwd(), "public/images/servrox.jpg")),
+  readFileSync(join(process.cwd(), "public/images/mm.jpg")),
 );
 
-// Fonts
 const fontsDir = join(process.cwd(), "fonts");
 
 const geistSans = readFileSync(join(fontsDir, "geist-regular.ttf"));
-
 const geistSansMedium = readFileSync(join(fontsDir, "geist-medium.ttf"));
-
 const geistMono = readFileSync(join(fontsDir, "geist-mono-regular.ttf"));
 
 export async function GET() {
@@ -26,44 +22,43 @@ export async function GET() {
 
   return new ImageResponse(
     (
-      <div tw="flex p-10 h-full w-full bg-white flex-col" style={font("Geist")}>
-        <main tw="flex grow pt-4 w-full justify-center items-center">
-          <div tw="flex flex-row">
-            <div tw="flex">
+      <div tw="flex p-10 h-full w-full bg-[#f6f8fb] flex-col" style={font("Geist")}
+      >
+        <main tw="flex grow w-full justify-between items-center">
+          <div tw="flex items-center gap-10">
+            <div tw="rounded-full overflow-hidden h-[220px] w-[220px] bg-[#e2e8f0] border-4 border-white shadow-lg">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                tw="h-74"
+                tw="h-full w-full object-cover"
                 alt="Marcel Mayer"
                 // @ts-ignore
                 src={servroxPhoto}
               />
             </div>
 
-            <div tw="flex flex-col px-10 grow text-[28px] h-70 justify-center">
-              <div tw="text-[64px] mb-7" style={font("Geist Medium")}>
+            <div tw="flex flex-col text-[#0f172a]">
+              <span tw="text-[60px] leading-none" style={font("Geist Medium")}>
                 Marcel Mayer
-              </div>
-              <div tw="flex mb-5" style={font("Geist Mono")}>
-                <span tw="text-gray-400 mr-3">&mdash;</span> CEO and Founder of
-                Vercel
-              </div>
-              <div tw="flex mb-5" style={font("Geist Mono")}>
-                <span tw="text-gray-400 mr-3">&mdash;</span> Creator of Next.js,
-                Socket.IO, Mongoose
-              </div>
-              <div tw="flex" style={font("Geist Mono")}>
-                <span tw="text-gray-400 mr-3">&mdash;</span> Lives in San
-                Francisco, CA
-              </div>
+              </span>
+              <span tw="text-[30px] text-[#0ea5e9] mt-3" style={font("Geist Medium")}>
+                Entrepreneur · AI Architect · Engineering Leader
+              </span>
+              <span tw="text-[26px] text-[#334155] mt-2" style={font("Geist")}
+              >
+                CV — Panana & servrox solutions
+              </span>
             </div>
           </div>
         </main>
 
         <footer
-          tw="flex w-full justify-center text-2xl text-gray-500 mb-6"
+          tw="flex w-full justify-between text-3xl text-[#475569] mt-6"
           style={font("Geist Mono")}
         >
-          {posts.length} posts / {commaNumber(viewsSum)} views
+          <span>Experience · Web3 · AI Systems</span>
+          <span>
+            {posts.length} posts · {commaNumber(viewsSum)} views
+          </span>
         </footer>
       </div>
     ),
@@ -91,14 +86,13 @@ export async function GET() {
   );
 }
 
-// lil helper for more succinct styles
 function font(fontFamily: string) {
   return { fontFamily };
 }
 
-function toArrayBuffer(buffer) {
+function toArrayBuffer(buffer: Buffer) {
   return buffer.buffer.slice(
     buffer.byteOffset,
-    buffer.byteOffset + buffer.byteLength
+    buffer.byteOffset + buffer.byteLength,
   );
 }
